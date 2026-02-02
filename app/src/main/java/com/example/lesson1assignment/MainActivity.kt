@@ -1,88 +1,195 @@
   package com.example.lesson1assignment
 
+import android.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonElevation
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.lesson1assignment.ui.theme.Lesson1AssignmentTheme
 
-class MainActivity : ComponentActivity() {
+  class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+
+
             Lesson1AssignmentTheme {
-                    Greeting(
-                        name = "Master coding App",
-                        modifier = Modifier
-                      )
+                StateExample()
                 }
             }
         }
     }
-
-
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Column(
-
-        modifier=Modifier.padding(16.dp)
-            .border( width = 2.dp,
-                color = androidx.compose.ui.graphics.Color.Blue)
-
-    ) {
-
-        TextButton(onClick = {}) {
-            Text("Text btn")
-        }
-        ElevatedButton(onClick = {},
-            elevation = ButtonDefaults.buttonElevation(
-                5.dp
-            )
-        ) {
-            Text("Elevated btn")
-        }
-        Button(onClick ={} ) {
-            Text("Just btn")
-        }
-
-        OutlinedButton(onClick = {}) {
-            Text("Outline btn")
-        }
-        FilledTonalButton(onClick = {}) {
-            Text("Filled tonal btn")
-        }
-
+fun StateExample(){
+    var userName by remember { mutableStateOf("") }
+    Column() {
+        StatefulInputs()
     }
 }
+
+  @Composable
+  fun StatefulInputs(  ) {
+      var userName by remember { mutableStateOf("") }
+
+      var isCheck by remember { mutableStateOf(false) }
+      var switchOn by remember { mutableStateOf(false) }
+      var selected by remember { mutableStateOf("One") }
+
+      Column(
+
+          modifier=Modifier
+              .padding(16.dp)
+              .border(
+                  width = 2.dp,
+                  color = Color.Blue
+              )
+
+      ) {
+
+          TextField(
+              label = { Text("User name") },
+              value = userName,
+              onValueChange = {
+                      str-> userName=str
+              }
+          )
+          Checkbox(
+              checked = isCheck,
+              onCheckedChange = {
+                  b-> isCheck=b
+              }
+          )
+
+          Switch(
+              checked = switchOn,
+              onCheckedChange = {
+                      b-> switchOn=b
+              }
+          )
+
+          Column(
+              modifier = Modifier.border(
+                  width = 4.dp,
+                  color = Color.Cyan
+              )
+          ) {
+
+              RadioButton(
+                  selected = selected=="One",
+                  onClick = {
+                      selected="One"
+                  }
+              )
+
+              RadioButton(
+                  selected = selected=="Two",
+                  onClick = {
+                      selected="Two"
+                  }
+              )
+              RadioButton(
+                  selected = selected=="Three",
+                  onClick = {
+                      selected="Three"
+                  }
+              )
+          }
+
+
+          Text("User name: $userName")
+          Text("check is : $isCheck")
+          Text("Swich on  : $switchOn")
+          Text("Selected  : $selected")
+
+
+
+
+          Column(
+              modifier = Modifier.border(
+                  width = 4.dp,
+                  color = Color.Cyan
+              )
+          ) {
+
+              CustomRadioButton(
+                  isSelected = selected == "One",
+                  onSelected =,
+                  value = "one"
+                  onSelected = TODO() = {
+                      selected="One"
+                  }
+              )
+
+              RadioButton(
+                  selected = selected=="Two",
+                  onClick = {
+                      selected="Two"
+                  }
+              )
+              RadioButton(
+                  selected = selected=="Three",
+                  onClick = {
+                      selected="Three"
+                  }
+              )
+          }
+
+      }
+  }
+
+
+
+  @Composable
+  fun CustomRadioButton(
+      value:String, isSelected: Boolean, onSelected:()->Unit
+  ){
+      Row(verticalAlignment = Alignment.Bottom) {
+
+          Text(value)
+          RadioButton(
+              selected = isSelected,
+              onClick = onSelected
+          )
+
+      }
+
+  }
+
+
+
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     Lesson1AssignmentTheme {
-        Greeting("Android")
+        StateExample()
     }
 }
