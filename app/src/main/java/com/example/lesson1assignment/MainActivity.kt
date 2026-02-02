@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
@@ -141,26 +143,33 @@ fun StateExample(){
 
               CustomRadioButton(
                   isSelected = selected == "One",
-                  onSelected =,
-                  value = "one"
-                  onSelected = TODO() = {
+                  label = "One",
+                  onSelected =   {
                       selected="One"
                   }
               )
 
-              RadioButton(
-                  selected = selected=="Two",
-                  onClick = {
+              CustomRadioButton(
+                  isSelected = selected == "Two",
+                  label = "Two",
+                  onSelected =   {
                       selected="Two"
                   }
               )
-              RadioButton(
-                  selected = selected=="Three",
-                  onClick = {
+              CustomRadioButton(
+                  isSelected = selected == "Three",
+                  label = "Three",
+                  onSelected =   {
                       selected="Three"
                   }
               )
           }
+
+
+          LinearProgressIndicator()
+          CircularProgressIndicator( )
+          LinearProgressIndicator( progress = { ->0.9f } )
+          CircularProgressIndicator( progress = {-> 0.3f })
 
       }
   }
@@ -169,16 +178,16 @@ fun StateExample(){
 
   @Composable
   fun CustomRadioButton(
-      value:String, isSelected: Boolean, onSelected:()->Unit
+      label:String, isSelected: Boolean, onSelected:()->Unit
   ){
       Row(verticalAlignment = Alignment.Bottom) {
 
-          Text(value)
+
           RadioButton(
               selected = isSelected,
               onClick = onSelected
           )
-
+          Text(label)
       }
 
   }
