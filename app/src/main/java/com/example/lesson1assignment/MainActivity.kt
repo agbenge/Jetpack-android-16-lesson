@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.collection.emptyLongSet
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -51,146 +53,47 @@ import com.example.lesson1assignment.ui.theme.Lesson1AssignmentTheme
     }
 @Composable
 fun StateExample(){
-    var userName by remember { mutableStateOf("") }
-    Column() {
-        StatefulInputs()
+    var progress by remember { mutableFloatStateOf(0.0f) }
+    Column(
+
+    ) {
+        StatefulInputs(progress=progress, info = "Current progress:${progress*100}",
+            increase = {
+                if(progress<1)
+                    progress += 0.1f;
+                else
+                    progress= 0.0f
+            }
+
+            )
     }
 }
 
   @Composable
-  fun StatefulInputs(  ) {
-      var userName by remember { mutableStateOf("") }
-
-      var isCheck by remember { mutableStateOf(false) }
-      var switchOn by remember { mutableStateOf(false) }
-      var selected by remember { mutableStateOf("One") }
+  fun StatefulInputs( progress: Float, info :String, increase:()-> Unit ) {
 
       Column(
-
           modifier=Modifier
               .padding(16.dp)
               .border(
                   width = 2.dp,
                   color = Color.Blue
-              )
+              ) .padding(16.dp)
 
       ) {
 
-          TextField(
-              label = { Text("User name") },
-              value = userName,
-              onValueChange = {
-                      str-> userName=str
-              }
-          )
-          Checkbox(
-              checked = isCheck,
-              onCheckedChange = {
-                  b-> isCheck=b
-              }
-          )
 
-          Switch(
-              checked = switchOn,
-              onCheckedChange = {
-                      b-> switchOn=b
-              }
-          )
-
-          Column(
-              modifier = Modifier.border(
-                  width = 4.dp,
-                  color = Color.Cyan
-              )
-          ) {
-
-              RadioButton(
-                  selected = selected=="One",
-                  onClick = {
-                      selected="One"
-                  }
-              )
-
-              RadioButton(
-                  selected = selected=="Two",
-                  onClick = {
-                      selected="Two"
-                  }
-              )
-              RadioButton(
-                  selected = selected=="Three",
-                  onClick = {
-                      selected="Three"
-                  }
-              )
-          }
-
-
-          Text("User name: $userName")
-          Text("check is : $isCheck")
-          Text("Swich on  : $switchOn")
-          Text("Selected  : $selected")
-
-
-
-
-          Column(
-              modifier = Modifier.border(
-                  width = 4.dp,
-                  color = Color.Cyan
-              )
-          ) {
-
-              CustomRadioButton(
-                  isSelected = selected == "One",
-                  label = "One",
-                  onSelected =   {
-                      selected="One"
-                  }
-              )
-
-              CustomRadioButton(
-                  isSelected = selected == "Two",
-                  label = "Two",
-                  onSelected =   {
-                      selected="Two"
-                  }
-              )
-              CustomRadioButton(
-                  isSelected = selected == "Three",
-                  label = "Three",
-                  onSelected =   {
-                      selected="Three"
-                  }
-              )
-          }
-
-
-          LinearProgressIndicator()
-          CircularProgressIndicator( )
-          LinearProgressIndicator( progress = { ->0.9f } )
-          CircularProgressIndicator( progress = {-> 0.3f })
-
+          LinearProgressIndicator( progress = { progress } )
+          Text( info)
+ElevatedButton(onClick = increase) {
+    Text("$progress Increase")
+}
       }
   }
 
 
 
-  @Composable
-  fun CustomRadioButton(
-      label:String, isSelected: Boolean, onSelected:()->Unit
-  ){
-      Row(verticalAlignment = Alignment.Bottom) {
 
-
-          RadioButton(
-              selected = isSelected,
-              onClick = onSelected
-          )
-          Text(label)
-      }
-
-  }
 
 
 
