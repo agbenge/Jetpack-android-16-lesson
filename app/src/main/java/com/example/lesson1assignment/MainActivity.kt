@@ -10,8 +10,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonElevation
+import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
@@ -39,13 +47,6 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-Box(
-
-    modifier=Modifier.padding(16.dp)
-        .border( width = 5.dp,
-            color = androidx.compose.ui.graphics.Color.Red)
-
-) {
     Column(
 
         modifier=Modifier.padding(16.dp)
@@ -53,33 +54,29 @@ Box(
                 color = androidx.compose.ui.graphics.Color.Blue)
 
     ) {
-        Text(
-            fontSize = 20.sp,
-           style =  TextStyle(
-               color = androidx.compose.ui.graphics.Color.Red,
-               textDecoration = TextDecoration.combine(
-               listOf(
-                   TextDecoration.Underline,
-                   TextDecoration.LineThrough
-               )
-           )),
-            text = "Hello $name",
-            modifier = Modifier.padding(start = 35.dp,
-                top = 5.dp , end = 5.dp)
-        )
-        Text(
-            text = "Download it from PlayStore",
-            modifier = modifier.padding(all = 5.dp ,),
-                    style =  TextStyle(
-            textDecoration = TextDecoration.combine(
-                listOf(
-                    TextDecoration.Underline,
-                )
-            )),
-        )
-    }
-}
 
+        TextButton(onClick = {}) {
+            Text("Text btn")
+        }
+        ElevatedButton(onClick = {},
+            elevation = ButtonDefaults.buttonElevation(
+                5.dp
+            )
+        ) {
+            Text("Elevated btn")
+        }
+        Button(onClick ={} ) {
+            Text("Just btn")
+        }
+
+        OutlinedButton(onClick = {}) {
+            Text("Outline btn")
+        }
+        FilledTonalButton(onClick = {}) {
+            Text("Filled tonal btn")
+        }
+
+    }
 }
 
 @Preview(showBackground = true)
